@@ -10,6 +10,7 @@ import org.springframework.context.annotation.Profile;
 public class GatewayConfig {
 
     @Bean
+    @Profile("!prod")
     public RouteLocator customRoutes(RouteLocatorBuilder builder){
         return builder.routes()
                 .route("MovieService",
